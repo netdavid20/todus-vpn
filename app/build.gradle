@@ -14,6 +14,12 @@ android {
         versionCode 1
         versionName "1.0"
 
+        externalNativeBuild {
+            cmake {
+                cppFlags ""
+            }
+        }
+
         ndk {
             abiFilters "armeabi-v7a", "arm64-v8a"
         }
@@ -31,6 +37,12 @@ android {
     packagingOptions {
         jniLibs { useLegacyPackaging = true }
     }
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
 }
 
 dependencies {
@@ -40,5 +52,4 @@ dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'io.getstream:stream-webrtc-android:1.1.1'
-    implementation 'com.github.v2fly:hev-socks5-tunnel-android:1.0.0'
 }
